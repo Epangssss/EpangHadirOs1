@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pratinjau Mobile iPhone 13 Pro | HadirOS</title>
+    <style>
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-panel: #ffffff;
+            --border-panel: #d8e0ea;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --navy: #1f3e72;
+            --brand: #2f53eb;
+            --brand-hover: #2142cc;
+            --brand-soft: #eef2ff;
+            --brand-soft-text: #1e3a8a;
+            --bezel: #18181b;
+            --bezel-edge: #3f3f46;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100dvh;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.5;
+            overflow-x: clip;
+        }
+
+        button:not(:disabled),
+        a[href] {
+            cursor: pointer;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--brand);
+            outline-offset: 2px;
+        }
+
+        .page-header {
+            background-color: var(--bg-panel);
+            border-bottom: 1px solid var(--border-panel);
+            padding: 1rem 1.25rem;
+        }
+
+        .header-wrap {
+            max-width: 1100px;
+            margin-inline: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .page-title {
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--navy);
+        }
+
+        .page-sub {
+            margin: 0.15rem 0 0;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
+            padding: 0.5rem 0.95rem;
+            border-radius: 8px;
+            background-color: var(--brand-soft);
+            color: var(--brand-soft-text);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+
+        .back-link:hover {
+            background-color: var(--brand);
+            color: #ffffff;
+        }
+
+        .studio-main {
+            max-width: 1100px;
+            margin-inline: auto;
+            padding: 1.75rem 1.25rem 3rem;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (min-width: 880px) {
+            .studio-main {
+                grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+                gap: 2.5rem;
+            }
+        }
+
+        .guide-panel {
+            background-color: var(--bg-panel);
+            border: 1px solid var(--border-panel);
+            border-radius: 14px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.15rem;
+        }
+
+        .panel-heading {
+            margin: 0;
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .panel-text {
+            margin: 0.25rem 0 0;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.55rem;
+        }
+
+        .ctrl-btn {
+            min-height: 44px;
+            padding: 0.55rem 0.75rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-panel);
+            background-color: var(--bg-panel);
+            color: var(--navy);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+        }
+
+        .ctrl-btn:hover {
+            background-color: var(--brand-soft);
+            border-color: var(--brand);
+        }
+
+        .ctrl-btn.is-primary {
+            grid-column: 1 / -1;
+            background-color: var(--brand);
+            border-color: var(--brand);
+            color: #ffffff;
+        }
+
+        .ctrl-btn.is-primary:hover {
+            background-color: var(--brand-hover);
+        }
+
+        .step-list {
+            margin: 0;
+            padding-left: 1.15rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+            font-size: 0.875rem;
+            color: var(--text-main);
+        }
+
+        .step-list strong {
+            color: var(--navy);
+        }
+
+        /* iPhone 13 Pro Hardware Mockup */
+        .phone-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .iphone-frame {
+            position: relative;
+            width: 100%;
+            max-width: 390px;
+            height: 780px;
+            background-color: var(--bezel);
+            border-radius: 50px;
+            padding: 13px;
+            border: 3px solid var(--bezel-edge);
+            box-shadow: 0 26px 50px -18px rgba(15, 23, 42, 0.45);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Side hardware buttons */
+        .iphone-frame::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 130px;
+            width: 3px;
+            height: 44px;
+            background-color: var(--bezel-edge);
+            border-radius: 3px 0 0 3px;
+            box-shadow: 0 58px 0 var(--bezel-edge), 0 112px 0 var(--bezel-edge);
+        }
+
+        .iphone-frame::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: 175px;
+            width: 3px;
+            height: 76px;
+            background-color: var(--bezel-edge);
+            border-radius: 0 3px 3px 0;
+        }
+
+        .iphone-screen {
+            position: relative;
+            flex: 1 1 auto;
+            width: 100%;
+            height: 100%;
+            background-color: #131110;
+            border-radius: 38px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .iphone-statusbar {
+            position: relative;
+            z-index: 5;
+            height: 36px;
+            padding: 0 22px;
+            background-color: #131110;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .iphone-notch {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 142px;
+            height: 24px;
+            background-color: var(--bezel);
+            border-radius: 0 0 16px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .notch-speaker {
+            width: 44px;
+            height: 4px;
+            border-radius: 4px;
+            background-color: #2f2f35;
+        }
+
+        .notch-camera {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #252b3b;
+        }
+
+        .iphone-scroll-area {
+            flex: 1 1 auto;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            background-color: #ffffff;
+            scrollbar-width: thin;
+            scrollbar-color: #64748b transparent;
+        }
+
+        .iphone-scroll-area img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .iphone-homebar {
+            height: 20px;
+            background-color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .iphone-homebar span {
+            width: 120px;
+            height: 4px;
+            border-radius: 99px;
+            background-color: #1e293b;
+        }
+
+        .scroll-hint {
+            margin: 0;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--border-panel);
+            background-color: var(--bg-panel);
+            padding: 1rem 1.25rem;
+            text-align: center;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .iphone-scroll-area {
+                scroll-behavior: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <div class="header-wrap">
+            <div>
+                <h1 class="page-title">Simulasi Layar iPhone 13 Pro (HadirOS)</h1>
+                <p class="page-sub">Gulir langsung area layar di dalam bingkai ponsel atau gunakan tombol lompat bagian.</p>
+            </div>
+            <nav aria-label="Navigasi dokumentasi">
+                <a class="back-link" href="../README.md">Kembali ke README</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="studio-main">
+        <aside class="guide-panel" aria-labelledby="control-heading">
+            <div>
+                <h2 id="control-heading" class="panel-heading">Kontrol Gulir &amp; Lompat Bagian</h2>
+                <p class="panel-text">Gunakan tombol di bawah untuk menguji tampilan tiap bagian pada layar ponsel.</p>
+            </div>
+
+            <div class="control-grid">
+                <button type="button" id="btn-auto-scroll" class="ctrl-btn is-primary" aria-pressed="false">
+                    Putar Gulir Otomatis
+                </button>
+                <button type="button" class="ctrl-btn js-jump" data-ratio="0">Hero &amp; Form Absen</button>
+                <button type="button" class="ctrl-btn js-jump" data-ratio="0.33">Rekap Operasional</button>
+                <button type="button" class="ctrl-btn js-jump" data-ratio="0.72">Daftar Karyawan</button>
+                <button type="button" class="ctrl-btn js-jump" data-ratio="1">Banner &amp; Footer</button>
+            </div>
+
+            <div>
+                <h2 class="panel-heading">Alur Tampilan Mobile</h2>
+                <ol class="step-list">
+                    <li><strong>Navbar Burger &amp; Jam WIB:</strong> Navigasi terlipat rapi di tombol burger 44px agar ruang atas tetap lega.</li>
+                    <li><strong>Kartu Absen &amp; Status Arch:</strong> Pilihan site, dropdown karyawan, tombol Masuk/Pulang, dan panel status bertumpuk vertikal.</li>
+                    <li><strong>Rekap Operasional:</strong> Filter tanggal &amp; site diikuti kartu riwayat 3-tingkat tanpa geser samping.</li>
+                    <li><strong>Daftar Karyawan:</strong> Kartu penempatan per site dilengkapi tombol cepat Pilih untuk Absen.</li>
+                </ol>
+            </div>
+        </aside>
+
+        <section class="phone-stage" aria-label="Mockup interaktif iPhone 13 Pro">
+            <div class="iphone-frame">
+                <div class="iphone-screen">
+                    <div class="iphone-statusbar" aria-hidden="true">
+                        <span>17:38</span>
+                        <div class="iphone-notch">
+                            <span class="notch-speaker"></span>
+                            <span class="notch-camera"></span>
+                        </div>
+                        <span>5G 100%</span>
+                    </div>
+
+                    <div id="iphone-scroll" class="iphone-scroll-area" tabindex="0" aria-label="Layar ponsel yang dapat digulir">
+                        <img src="images/iPhone-13-PRO-127.0.0.1.png"
+                             width="62"
+                             height="1024"
+                             fetchpriority="high"
+                             alt="Tampilan lengkap aplikasi absensi HadirOS pada layar iPhone 13 Pro">
+                    </div>
+
+                    <div class="iphone-homebar" aria-hidden="true">
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+            <p class="scroll-hint">Arahkan kursor atau sentuh layar ponsel di atas lalu gulir ke bawah/atas.</p>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        Pratinjau UI Mobile HadirOS (iPhone 13 Pro Viewport Frame).
+    </footer>
+
+    <script>
+        (() => {
+            const scrollArea = document.getElementById('iphone-scroll');
+            const autoBtn = document.getElementById('btn-auto-scroll');
+            const jumpButtons = document.querySelectorAll('.js-jump');
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let rafId = null;
+            let isPlaying = false;
+
+            function stopAutoScroll() {
+                if (rafId !== null) {
+                    cancelAnimationFrame(rafId);
+                    rafId = null;
+                }
+                isPlaying = false;
+                if (autoBtn) {
+                    autoBtn.textContent = 'Putar Gulir Otomatis';
+                    autoBtn.setAttribute('aria-pressed', 'false');
+                }
+            }
+
+            function stepScroll() {
+                if (!scrollArea || !isPlaying) return;
+                const maxScroll = scrollArea.scrollHeight - scrollArea.clientHeight;
+                if (scrollArea.scrollTop >= maxScroll - 1) {
+                    stopAutoScroll();
+                    return;
+                }
+                scrollArea.scrollTop += 1.5;
+                rafId = requestAnimationFrame(stepScroll);
+            }
+
+            if (autoBtn && scrollArea) {
+                autoBtn.addEventListener('click', () => {
+                    if (isPlaying) {
+                        stopAutoScroll();
+                        return;
+                    }
+                    const maxScroll = scrollArea.scrollHeight - scrollArea.clientHeight;
+                    if (scrollArea.scrollTop >= maxScroll - 2) {
+                        scrollArea.scrollTop = 0;
+                    }
+                    isPlaying = true;
+                    autoBtn.textContent = 'Jeda Gulir Otomatis';
+                    autoBtn.setAttribute('aria-pressed', 'true');
+                    if (reducedMotion) {
+                        scrollArea.scrollTop = Math.round(maxScroll * 0.5);
+                        stopAutoScroll();
+                        return;
+                    }
+                    rafId = requestAnimationFrame(stepScroll);
+                });
+            }
+
+            jumpButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    if (!scrollArea) return;
+                    stopAutoScroll();
+                    const ratio = Number(btn.dataset.ratio || 0);
+                    const maxScroll = scrollArea.scrollHeight - scrollArea.clientHeight;
+                    scrollArea.scrollTo({
+                        top: Math.round(maxScroll * ratio),
+                        behavior: reducedMotion ? 'auto' : 'smooth',
+                    });
+                });
+            });
+
+            if (scrollArea) {
+                scrollArea.addEventListener('wheel', stopAutoScroll, { passive: true });
+                scrollArea.addEventListener('touchstart', stopAutoScroll, { passive: true });
+            }
+        })();
+    </script>
+</body>
+</html>
