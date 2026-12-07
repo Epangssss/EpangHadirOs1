@@ -4,6 +4,14 @@ Aplikasi web absensi karyawan outsourcing (OS) berbasis lokasi penempatan (**sit
 
 ---
 
+## Mode Live
+
+Aplikasi dapat langsung dicoba secara online pada tautan berikut:
+
+- **Live Demo:** https://epang.42web.io/
+
+---
+
 ## Pratinjau Tampilan Aplikasi
 
 <table>
@@ -16,7 +24,7 @@ Aplikasi web absensi karyawan outsourcing (OS) berbasis lokasi penempatan (**sit
   <tbody>
     <tr>
       <td align="center" valign="middle">
-        <img src="docs/images/desktop-preview.jpg" width="520" alt="Tampilan Desktop HadirOS">
+        <img src="docs/images/desktop-preview.png" width="520" alt="Tampilan Desktop HadirOS">
       </td>
       <td align="center" valign="middle">
         <img src="docs/images/mobile-preview.png" width="230" alt="Tampilan Mobile HadirOS">
