@@ -4,33 +4,37 @@ Aplikasi web absensi karyawan outsourcing (OS) berbasis lokasi penempatan (**sit
 
 ---
 
-## Pratinjau Tampilan & Simulasi Layar HP
-
-> **Simulasi Layar iPhone 13 Pro (Dapat Digulir Seperti HP):**  
-> Karena GitHub Markdown membatasi CSS `overflow-y: scroll`, buka berkas [**`docs/mobile-preview.html`**](docs/mobile-preview.html) di browser untuk melihat tampilan **`iPhone-13-PRO-127.0.0.1.png`** di dalam bingkai iPhone 13 Pro yang dapat digulir ke atas/bawah beserta tombol lompat bagian dan gulir otomatis.
+## Pratinjau Tampilan Aplikasi
 
 <table>
   <thead>
     <tr>
-      <th>Tampilan Desktop (1280px+)</th>
-      <th>Tampilan Mobile (iPhone 13 Pro)</th>
+      <th>Tampilan Desktop</th>
+      <th>Tampilan Mobile</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td align="center" valign="top">
-        <img src="docs/images/desktop-preview.jpg" width="460" alt="Tampilan Desktop HadirOS">
+      <td align="center" valign="middle">
+        <img src="docs/images/desktop-preview.jpg" width="520" alt="Tampilan Desktop HadirOS">
       </td>
-      <td align="center" valign="top">
-        <a href="docs/mobile-preview.html" title="Buka simulasi layar iPhone 13 Pro yang dapat digulir">
-          <img src="docs/images/iPhone-13-PRO-127.0.0.1.png" width="220" alt="Tampilan Mobile iPhone 13 Pro HadirOS">
-        </a>
-        <br>
-        <sub><a href="docs/mobile-preview.html">Buka Simulasi HP Scrollable (docs/mobile-preview.html)</a></sub>
+      <td align="center" valign="middle">
+        <img src="docs/images/mobile-preview.png" width="230" alt="Tampilan Mobile HadirOS">
       </td>
     </tr>
   </tbody>
 </table>
+
+> **Simulasi Layar HP Scrollable (Full Page):**  
+> Untuk menggulir seluruh halaman tampilan ponsel dari atas ke bawah di dalam bingkai iPhone 13 Pro, buka [**`docs/mobile-preview.html`**](docs/mobile-preview.html) di browser.
+
+---
+
+## Waktu Pengerjaan
+
+Total waktu pengerjaan proyek pada workspace `tugas-maganghub` di Visual Studio Code tercatat selama **1 jam 47 menit 55 detik** (`1:47:55`).
+
+<img src="docs/images/waktu-pengerjaan.png" width="340" alt="Bukti waktu pengerjaan 1 jam 47 menit 55 detik di Visual Studio Code pada workspace tugas-maganghub">
 
 ---
 
